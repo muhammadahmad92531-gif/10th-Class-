@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 1 – Programming Techniques | Class 10 Computer Science</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blue:#2563EB;--blue-light:#EFF6FF;--blue-mid:#BFDBFE;--blue-dark:#1E40AF;
+  --green:#16A34A;--green-light:#F0FDF4;--green-mid:#BBF7D0;
+  --amber:#D97706;--amber-light:#FFFBEB;--amber-mid:#FDE68A;
+  --teal:#0D9488;--teal-light:#F0FDFA;--teal-mid:#99F6E4;
+  --red:#DC2626;--red-light:#FEF2F2;--red-mid:#FECACA;
+  --purple:#7C3AED;--purple-light:#F5F3FF;--purple-mid:#DDD6FE;
+  --gray:#374151;--gray-light:#F9FAFB;--gray-mid:#E5E7EB;--gray-text:#6B7280;
+  --radius:10px;--radius-lg:14px;
+}
+body{font-family:'Inter',sans-serif;background:#F8FAFC;color:#1E293B;font-size:15px;line-height:1.7}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+
+/* ===== HEADER ===== */
+.header{background:linear-gradient(135deg,#1E40AF 0%,#2563EB 60%,#0D9488 100%);color:#fff;padding:2rem 1.5rem 1.5rem;text-align:center}
+.header-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:5px 14px;font-size:12px;margin-bottom:1rem}
+.header h1{font-size:clamp(20px,5vw,28px);font-weight:600;margin-bottom:.4rem}
+.header p{font-size:14px;opacity:.85;max-width:500px;margin:0 auto}
+
+/* ===== LANG TOGGLE ===== */
+.lang-bar{display:flex;align-items:center;justify-content:center;gap:8px;padding:.85rem 1rem;background:#fff;border-bottom:1px solid var(--gray-mid);position:sticky;top:0;z-index:100}
+.lang-btn{padding:7px 22px;border-radius:20px;border:1.5px solid var(--gray-mid);background:#fff;font-size:13px;font-weight:500;cursor:pointer;transition:all .2s;color:var(--gray)}
+.lang-btn.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.lang-btn:hover:not(.active){border-color:var(--blue);color:var(--blue)}
+
+/* ===== NAV TABS ===== */
+.nav-tabs{display:flex;gap:4px;padding:.75rem 1rem;background:#fff;border-bottom:1px solid var(--gray-mid);overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.nav-tabs::-webkit-scrollbar{display:none}
+.tab-btn{white-space:nowrap;padding:7px 16px;border-radius:20px;border:1.5px solid var(--gray-mid);background:#fff;font-size:12px;font-weight:500;cursor:pointer;transition:all .2s;color:var(--gray);flex-shrink:0}
+.tab-btn.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.tab-btn:hover:not(.active){border-color:var(--blue);color:var(--blue)}
+
+/* ===== CONTENT ===== */
+.content{max-width:820px;margin:0 auto;padding:1.5rem 1rem 3rem}
+.section{display:none}
+.section.visible{display:block}
+
+/* ===== CARDS ===== */
+.card{background:#fff;border-radius:var(--radius-lg);border:1px solid var(--gray-mid);padding:1.25rem 1.5rem;margin-bottom:1.25rem}
+.card-blue{border-left:4px solid var(--blue);background:var(--blue-light)}
+.card-green{border-left:4px solid var(--green);background:var(--green-light)}
+.card-amber{border-left:4px solid var(--amber);background:var(--amber-light)}
+.card-teal{border-left:4px solid var(--teal);background:var(--teal-light)}
+
+.teacher-label{font-size:11px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;margin-bottom:6px;color:var(--blue-dark)}
+.ex-label{font-size:11px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;margin-bottom:6px;color:var(--amber)}
+.tip-label{font-size:11px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;margin-bottom:6px;color:var(--green)}
+
+.section-heading{display:flex;align-items:center;gap:12px;margin:1.75rem 0 1rem}
+.num-circle{width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;flex-shrink:0}
+.num-circle.green{background:var(--green)}
+.num-circle.sm{width:26px;height:26px;font-size:11px}
+.section-heading h2{font-size:17px;font-weight:600;color:#1E293B}
+.section-heading h3{font-size:15px;font-weight:600;color:#1E293B}
+
+/* ===== STEPS ===== */
+.steps{list-style:none;margin-bottom:1.25rem}
+.steps li{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--gray-mid);font-size:14px;line-height:1.65}
+.steps li:last-child{border-bottom:none}
+.step-dot{width:22px;height:22px;border-radius:50%;background:var(--blue-mid);color:var(--blue-dark);font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+
+/* ===== VOCAB GRID ===== */
+.vocab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-bottom:1.25rem}
+.vocab-card{background:#fff;border:1px solid var(--gray-mid);border-radius:var(--radius);padding:.85rem 1rem}
+.vocab-word{font-size:13px;font-weight:600;color:var(--blue);margin-bottom:4px}
+.vocab-eng{font-size:12px;font-style:italic;color:var(--gray-text);margin-bottom:3px}
+.vocab-meaning{font-size:13px;color:var(--gray);line-height:1.5}
+
+/* ===== SYMBOL TABLE ===== */
+.sym-table{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:1.25rem}
+.sym-table th{text-align:left;font-size:11px;font-weight:600;color:var(--gray-text);text-transform:uppercase;letter-spacing:.5px;padding:8px 10px;border-bottom:2px solid var(--gray-mid)}
+.sym-table td{padding:10px;border-bottom:1px solid var(--gray-mid);vertical-align:middle;color:#1E293B}
+.sym-table tr:last-child td{border-bottom:none}
+
+/* ===== ALGO EXAMPLE ===== */
+.algo-box{background:var(--gray-light);border:1px solid var(--gray-mid);border-radius:var(--radius);padding:1rem 1.25rem;margin-bottom:1rem}
+.algo-title{font-size:13px;font-weight:600;color:var(--blue-dark);margin-bottom:.5rem}
+.algo-urdu-title{font-family:'Noto Nastaliq Urdu',serif;font-size:14px;color:var(--blue-dark);direction:rtl;text-align:right;margin-bottom:.5rem;display:none}
+.algo-steps{font-family:'Courier New',monospace;font-size:12.5px;color:#374151;line-height:1.9;padding:.5rem 0}
+.algo-steps span{color:var(--blue);font-weight:600}
+.formula-badge{display:inline-block;background:var(--purple-light);border:1px solid var(--purple-mid);color:var(--purple);border-radius:6px;padding:3px 10px;font-size:13px;font-weight:600;margin:4px 0}
+
+/* ===== FLOWCHART SVG ===== */
+.flowchart-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-bottom:1rem}
+.fc-title{font-size:13px;font-weight:600;color:var(--teal);margin-bottom:.75rem}
+.fc-urdu-title{font-family:'Noto Nastaliq Urdu',serif;font-size:14px;color:var(--teal);direction:rtl;text-align:right;margin-bottom:.75rem;display:none}
+
+/* ===== URDU SECTION ===== */
+.urdu-content{font-family:'Noto Nastaliq Urdu',serif;direction:rtl;text-align:right;line-height:2.2;font-size:16px}
+.urdu-content h2{font-size:20px;font-weight:700;color:var(--blue-dark);margin-bottom:.75rem}
+.urdu-content h3{font-size:16px;font-weight:700;color:var(--green);margin-bottom:.5rem}
+.urdu-content p{color:#1E293B;margin-bottom:.75rem}
+.urdu-card{background:#fff;border-radius:var(--radius-lg);border:1px solid var(--gray-mid);border-right:4px solid var(--blue);padding:1.25rem 1.5rem;margin-bottom:1.25rem}
+.urdu-card.green{border-right-color:var(--green)}
+.urdu-card.amber{border-right-color:var(--amber)}
+.urdu-vocab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:1.25rem}
+.urdu-vocab-card{background:var(--blue-light);border:1px solid var(--blue-mid);border-radius:var(--radius);padding:.85rem 1rem}
+.urdu-vocab-eng{font-family:'Inter',sans-serif;font-size:13px;font-weight:700;color:var(--blue);margin-bottom:5px;direction:ltr;text-align:left}
+.urdu-vocab-urdu{font-family:'Noto Nastaliq Urdu',serif;font-size:14px;color:var(--gray);direction:rtl;text-align:right;line-height:1.8}
+
+/* ===== SUMMARY ===== */
+.sum-row{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--gray-mid);font-size:14px;line-height:1.65}
+.sum-row:last-child{border-bottom:none}
+.check{color:var(--green);font-size:17px;flex-shrink:0;margin-top:1px}
+
+/* ===== NAV BUTTONS ===== */
+.nav-btns{display:flex;justify-content:space-between;align-items:center;margin-top:2rem;padding-top:1rem;border-top:1px solid var(--gray-mid);flex-wrap:wrap;gap:10px}
+.nav-btn{display:inline-flex;align-items:center;gap:6px;padding:9px 20px;border-radius:var(--radius);border:1.5px solid var(--gray-mid);font-size:13px;font-weight:500;cursor:pointer;background:#fff;color:#1E293B;transition:all .2s}
+.nav-btn:hover{border-color:var(--blue);color:var(--blue)}
+.nav-btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.nav-btn.primary:hover{background:var(--blue-dark)}
+.nav-btn:disabled{opacity:.35;cursor:not-allowed}
+.page-count{font-size:12px;color:var(--gray-text)}
+
+.hl{background:var(--blue-mid);color:var(--blue-dark);padding:1px 5px;border-radius:4px;font-weight:600;font-size:.95em}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:600px){
+  .header{padding:1.5rem 1rem 1.25rem}
+  .content{padding:1rem .75rem 2.5rem}
+  .card{padding:1rem 1.1rem}
+  .vocab-grid{grid-template-columns:1fr 1fr}
+  .sym-table{font-size:12px}
+  .sym-table th,.sym-table td{padding:7px 7px}
+  .algo-steps{font-size:11.5px}
+  .nav-btn{padding:8px 14px;font-size:12px}
+  .section-heading h2{font-size:15px}
+  .algo-box{padding:.85rem 1rem}
+}
+@media(max-width:380px){
+  .vocab-grid{grid-template-columns:1fr}
+  .urdu-vocab-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<h1 class="sr-only">Unit 1 Programming Techniques – Class 10 Computer Science Interactive Lecture</h1>
+
+<div class="header">
+  <div class="header-badge">📘 KPK Textbook Board · Class 10</div>
+  <h1>Programming Techniques</h1>
+  <p>A complete lecture — with simple English, Urdu explanation, vocabulary & all chapter examples</p>
+</div>
+
+<!-- Language Toggle -->
+<div class="lang-bar">
+  <span style="font-size:13px;color:var(--gray-text);font-weight:500">Language:</span>
+  <button class="lang-btn active" onclick="setLang('en')"> English</button>
+  <button class="lang-btn" onclick="setLang('ur')">🇵🇰 اردو</button>
+</div>
+
+<!-- Nav Tabs -->
+<div class="nav-tabs" id="tabBar">
+  <button class="tab-btn active" onclick="goTo(0)">1. Understanding the Problem</button>
+  <button class="tab-btn" onclick="goTo(1)">2. Algorithms</button>
+  <button class="tab-btn" onclick="goTo(2)">3. Flowcharts</button>
+  <button class="tab-btn" onclick="goTo(3)">4. Chapter Examples</button>
+  <button class="tab-btn" onclick="goTo(4)">5. Summary & Glossary</button>
+</div>
+
+<div class="content">
+
+<!-- ============================================================ -->
+<!-- SECTION 0: Understanding the Problem -->
+<!-- ============================================================ -->
+<div class="section visible" id="sec-0">
+
+  <!-- ENGLISH -->
+  <div class="en-content">
+    <div class="card card-blue">
+      <div class="teacher-label">📖 Teacher's Introduction</div>
+      <p>Students, welcome to <strong>Unit 1 – Programming Techniques</strong>. Today we will learn how to think like a programmer. Before we write any code, we must first <span class="hl">understand the problem</span> clearly. A computer cannot think on its own — it is YOU (the programmer) who must analyze and solve the problem.</p>
+    </div>
+
+    <div class="card card-amber">
+      <div class="ex-label">💡 Real Life Example</div>
+      <p>Imagine you want to make tea 🍵. Your "problem" is: <em>I want hot, sweet tea.</em> Before making it, you must understand: What type of tea? How sweet? How much milk? Only after understanding can you make it correctly! Same with programming.</p>
+    </div>
+
+    <div class="section-heading">
+      <div class="num-circle">1</div><h2>1.1 – What is a Problem?</h2>
+    </div>
+    <div class="card">
+      <p>A <span class="hl">Problem</span> is any <strong>obstacle, difficulty, or challenge</strong> that needs to be solved. A problem occurs when there is a difference between what <em>should be</em> and what <em>is</em>.</p>
+      <br>
+      <p><strong>Example:</strong> "I want to find the average of 5 numbers using a computer." → This is your problem. Now you must define it clearly before solving.</p>
+    </div>
+
+    <div class="section-heading">
+      <div class="num-circle sm green">1.2</div><h3>1.1.2 – Problem Analysis</h3>
+    </div>
+    <div class="card">
+      <p>A computer is NOT intelligent by itself. The <strong>programmer</strong> (human) must analyze the problem and develop instructions for the computer.</p>
+      <br>
+      <p><strong>To analyze causes, ask yourself:</strong></p>
+      <ul class="steps" style="margin-top:.5rem">
+        <li><div class="step-dot">?</div><div>What is the problem about?</div></li>
+        <li><div class="step-dot">?</div><div>How frequently does it occur?</div></li>
+        <li><div class="step-dot">?</div><div>When and where does it occur?</div></li>
+        <li><div class="step-dot">?</div><div>Who is affected by it?</div></li>
+      </ul>
+    </div>
+
+    <div class="section-heading">
+      <div class="num-circle sm green">1.3</div><h3>1.1.3 – Plan the Solution</h3>
+    </div>
+    <div class="card">
+      <p>After analysis, we plan the solution. There can be many solutions, but the proposed one should be <strong>cost-effective, time-efficient, speedy, and less complex</strong>.</p>
+    </div>
+
+    <div class="section-heading">
+      <div class="num-circle sm green">1.4</div><h3>Problem Solving Techniques</h3>
+    </div>
+    <div class="vocab-grid">
+      <div class="vocab-card">
+        <div class="vocab-word">Abstraction</div>
+        <div class="vocab-meaning">Solve the problem in a simple model first, then apply to the real system.</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-word">Analogy</div>
+        <div class="vocab-meaning">Use a solution that already worked for a similar problem.</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-word">Brainstorming</div>
+        <div class="vocab-meaning">Group activity — everyone shares ideas freely to find the best solution.</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-word">Divide &amp; Conquer</div>
+        <div class="vocab-meaning">Break a big problem into smaller, easier-to-solve pieces.</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-word">Reduction</div>
+        <div class="vocab-meaning">Change the problem into another problem that already has a known solution.</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-word">Trial &amp; Error</div>
+        <div class="vocab-meaning">Test different solutions until you find the one that works.</div>
+      </div>
+    </div>
+
+    <div class="section-heading">
+      <div class="num-circle sm green">1.5</div><h3>1.1.5 – Selecting the Best Solution</h3>
+    </div>
+    <div class="card">
+      <p>Three factors determine the best solution:</p>
+      <div class="vocab-grid" style="margin-top:.75rem">
+        <div class="vocab-card" style="border-left:3px solid var(--blue)">
+          <div class="vocab-word">⚡ Speed</div>
+          <div class="vocab-meaning">How fast the solution runs. Time is the major measure of efficiency.</div>
+        </div>
+        <div class="vocab-card" style="border-left:3px solid var(--green)">
+          <div class="vocab-word">💰 Cost</div>
+          <div class="vocab-meaning">Hardware, software, and space requirements. Minimum cost is best.</div>
+        </div>
+        <div class="vocab-card" style="border-left:3px solid var(--red)">
+          <div class="vocab-word">🔧 Complexity</div>
+          <div class="vocab-meaning">Resources required — time (number of steps) + space (memory used).</div>
+        </div>
+      </div>
+    </div>
+    <div class="card card-green">
+      <div class="tip-label">✅ Key Point</div>
+      <p>The <strong>Candid Solution</strong> means the best and most suited solution among all available options. Finding it is the goal!</p>
+    </div>
+  </div>
+
+  <!-- URDU -->
+  <div class="ur-content" style="display:none">
+    <div class="urdu-card">
+      <div class="urdu-content">
+        <h2>سبق ۱ – مسئلے کو سمجھنا</h2>
+        <p><strong>KHurshid Ahmad کہتے ہیں:</strong> طلبہ، <strong>یونٹ ۱ – پروگرامنگ تکنیک</strong> میں خوش آمدید۔ آج ہم سیکھیں گے کہ ایک <strong>Programmer</strong> کی طرح کیسے سوچا جائے۔ کوئی بھی کوڈ لکھنے سے پہلے، ہمیں <strong>مسئلہ (Problem)</strong> کو اچھی طرح سمجھنا ضروری ہے۔</p>
+      </div>
+    </div>
+    <div class="urdu-card amber">
+      <div class="urdu-content">
+        <h3>💡 آسان مثال</h3>
+        <p>فرض کریں آپ چائے بنانا چاہتے ہیں 🍵۔ آپ کا "مسئلہ" ہے: <em>مجھے گرم اور میٹھی چائے چاہیے۔</em> چائے بنانے سے پہلے آپ کو سمجھنا ہوگا: کس قسم کی چائے؟ کتنی میٹھی؟ کتنا دودھ؟ بالکل اسی طرح <strong>Programming</strong> میں بھی پہلے مسئلہ سمجھنا پڑتا ہے!</p>
+      </div>
+    </div>
+    <div class="urdu-card">
+      <div class="urdu-content">
+        <h3>۱.۱ – مسئلہ کیا ہے؟</h3>
+        <p>ایک <strong>Problem (مسئلہ)</strong> کوئی بھی رکاوٹ، مشکل یا چیلنج ہوتا ہے جسے حل کرنا ضروری ہو۔ مسئلہ اس وقت پیدا ہوتا ہے جب "جو ہونا چاہیے" اور "جو ہے" کے درمیان فرق ہو۔</p>
+        <p><strong>مثال:</strong> "مجھے کمپیوٹر سے ۵ نمبروں کی اوسط نکالنی ہے" — یہ آپ کا <strong>Problem</strong> ہے۔</p>
+      </div>
+    </div>
+    <div class="urdu-card green">
+      <div class="urdu-content">
+        <h3>مسئلہ حل کرنے کی تکنیکیں</h3>
+        <p>مسئلہ حل کرنے کے ۶ طریقے:</p>
+        <p>🔹 <strong>Abstraction</strong> – پہلے ماڈل میں حل کریں، پھر اصل مسئلے پر لگائیں۔</p>
+        <p>🔹 <strong>Analogy</strong> – پہلے سے حل شدہ ملتے جلتے مسئلے کا طریقہ استعمال کریں۔</p>
+        <p>🔹 <strong>Brainstorming</strong> – گروپ میں سب مل کر آئیڈیاز شیئر کریں۔</p>
+        <p>🔹 <strong>Divide and Conquer</strong> – بڑے مسئلے کو چھوٹے ٹکڑوں میں توڑیں۔</p>
+        <p>🔹 <strong>Reduction</strong> – مسئلے کو ایک آسان شکل میں بدلیں۔</p>
+        <p>🔹 <strong>Trial and Error</strong> – مختلف حل آزمائیں جب تک صحیح نہ ملے۔</p>
+      </div>
+    </div>
+    <div class="urdu-card">
+      <div class="urdu-content">
+        <h3>بہترین Solution کیسے چنیں؟</h3>
+        <p>تین چیزیں دیکھیں: <strong>Speed (رفتار)</strong>، <strong>Cost (لاگت)</strong>، اور <strong>Complexity (پیچیدگی)</strong>۔ جو حل تیز، سستا اور آسان ہو، وہی <strong>Candid Solution</strong> ہے۔</p>
+      </div>
+    </div>
+    <div class="urdu-vocab-grid">
+      <div class="urdu-vocab-card"><div class="urdu-vocab-eng">Problem</div><div class="urdu-vocab-urdu">مسئلہ – کوئی بھی رکاوٹ یا چیلنج</div></div>
+      <div class="urdu-vocab-card"><div class="urdu-vocab-eng">Candid Solution</div><div class="urdu-vocab-urdu">بہترین اور موزوں ترین حل</div></div>
+      <div class="urdu-vocab-card"><div class="urdu-vocab-eng">Brainstorming</div><div class="urdu-vocab-urdu">گروپ میں آئیڈیاز شیئر کرنا</div></div>
+      <div class="urdu-vocab-card"><div class="urdu-vocab-eng">Divide &amp; Conquer</div><div class="urdu-vocab-urdu">بڑے مسئلے کو چھوٹے ٹکڑوں میں توڑنا</div></div>
+    </div>
+  </div>
+
+  <div class="nav-btns">
+    <button class="nav-btn" disabled>← Previous</button>
+    <span class="page-count">1 of 5</span>
+    <button class="nav-btn primary" onclick="goTo(1)">Next: Algorithms →</button>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SECTION 1: Algorithms -->
+<!-- ============================================================ -->
+<div class="section" id="sec-1">
+
+  <div class="en-content">
+    <div class="card card-blue">
+      <div class="teacher-label">📖 Teacher says</div>
+      <p>Now that we understand the problem, we need a <span class="hl">plan of steps</span> to solve it. This plan is called an <strong>Algorithm</strong>. Think of it like a cooking recipe — you follow steps one by one and your result is ready!</p>
+    </div>
+    <div class="card card-amber">
+      <div class="ex-label">💡 Real Life Example</div>
+      <p>Algorithm for making tea: Step 1 → Boil water. Step 2 → Add tea leaves. Step 3 → Add sugar &amp; milk. Step 4 → Pour in cup. Done! Each step is clear and in the correct order. That is an algorithm!</p>
+    </div>
+
+    <div class="section-heading"><div class="num-circle">2</div><h2>1.2 – What is an Algorithm?</h2></div>
+    <div class="card">
+      <p>An <span class="hl">Algorithm</span> is a <strong>well-defined, step-by-step process</strong> to solve a particular problem. It takes values as <strong>Input</strong>, processes them, and gives values as <strong>Output</strong>.</p>
+      <br>
+      <p>Simple definition: <em>"A list of instructions that a computer follows to solve a problem."</em></p>
+    </div>
+
+    <div class="section-heading"><div class="num-circle sm green">2.2</div><h3>Role of Algorithm in Problem Solving</h3></div>
+    <div class="card">
+      <p>Algorithms use the <strong>"Divide and Conquer"</strong> rule — break a big complex task into small, simple steps. This makes even hard problems easy to solve.</p>
+    </div>
+
+    <div class="section-heading"><div class="num-circle sm green">2.3</div><h3>Efficiency of an Algorithm</h3></div>
+    <div class="card">
+      <p>Not all algorithms are equally good. <span class="hl">Efficiency</span> tells us how well the algorithm works. Two main measures:</p>
+      <div class="vocab-grid" style="margin-top:.75rem">
+        <div class="vocab-card" style="border-left:3px solid var(--blue)">
+          <div class="vocab-word">⏱ Speed (Time)</div>
+          <div class="vocab-meaning">How fast the algorithm finishes. Fewer steps = faster = better.</div>
+        </div>
+        <div class="vocab-card" style="border-left:3px solid var(--teal)">
+          <div class="vocab-word">💾 Space (Memory)</div>
+          <div class="vocab-meaning">How much RAM/memory it uses. Less memory = more efficient.</div>
+        </div>
+      </div>
+    </div>
+    <div class="card card-green">
+      <div class="tip-label">✅ Remember</div>
+      <p><strong>Input</strong> = data you give in. <strong>Output</strong> = the answer/result you get. An algorithm transforms Input into Output using steps.</p>
+    </div>
+  </div>
+
+  <!-- URDU -->
+  <div class="ur-content" style="display:none">
+    <div class="urdu-card">
+      <div class="urdu-content">
+        <h2>سبق ۲ – Algorithm (الگورتھم)</h2>
+        <p>مسئلہ سمجھنے کے بعد، اب ہمیں <strong>قدم بقدم حل</strong> کی ضرورت ہے۔ اسی کو <strong>Algorithm</strong> کہتے ہیں۔ یہ بالکل ایسا ہے جیسے کھانا پکانے کی <strong>Recipe (ترکیب)</strong> — قدم ۱، قدم ۲، قدم ۳... اور کھانا تیار!</p>
+      </div>
+    </div>
+    <div class="urdu-card amber">
+      <div class="urdu-content">
+        <h3>💡 مثال – چائے بنانے کا Algorithm</h3>
+        <p>قدم ۱ ← پانی ابالیں۔ قدم ۲ ← چائے پتی ڈالیں۔ قدم ۳ ← چینی اور دودھ ملائیں۔ قدم ۴ ← پیالے میں ڈالیں۔ تیار! ہر قدم واضح اور ترتیب میں ہے — یہی <strong>Algorithm</strong> ہے!</p>
+      </div>
+    </div>
+    <div class="urdu-card">
+      <div class="urdu-content">
+        <h3>Algorithm کیا ہے؟</h3>
+        <p>ایک <strong>Algorithm</strong> ایک مخصوص مسئلے کو حل کرنے کا <strong>واضح قدم بقدم طریقہ</strong> ہے۔ یہ <strong>Input (ڈیٹا)</strong> لیتا ہے، اسے <strong>Process (پروسیس)</strong> کرتا ہے، اور <strong>Output (نتیجہ)</strong> دیتا ہے۔</p>
+      </div>
+    </div>
+    <div class="urdu-card green">
+      <div class="urdu-content">
+        <h3>Algorithm کی کارکردگی (Efficiency)</h3>
+        <p><strong>Efficiency</strong> بتاتی ہے کہ <strong>Algorithm</strong> کتنا اچھا کام کرتا ہے۔ دو اہم پیمانے:</p>
+        <p>🔹 <strong>Speed (رفتار)</strong> – کتنی جلدی کام ختم ہوتا ہے۔ کم قدم = بہتر۔</p>
+        <p>🔹 <strong>Space (جگہ/میموری)</strong> – کتنی <strong>Memory (RAM)</strong> استعمال ہوتی ہے۔ کم میموری = بہتر۔</p>
+      </div>
+    </div>
+    <div class="urdu-vocab-grid">
+      <div class="urdu-vocab-card"><div class="urdu-vocab-eng">Algorithm</div><div class="urdu-vocab-urdu">مسئلہ حل کرنے کے قدم بقدم ہدایات</div></div>
+      <div class="urdu-vocab-card"><div class="urdu-vocab-eng">Input</div><div class="urdu-vocab-urdu">وہ ڈیٹا جو آپ پروگرام کو دیتے ہیں</div></div>
+      <div class="urdu-vocab-card"><div class="urdu-vocab-eng">Output</div><div class="urdu-vocab-urdu">پروگرام کا نتیجہ / جواب</div></div>
+      <div class="urdu-vocab-card"><div class="urdu-vocab-eng">Efficiency</div><div class="urdu-vocab-urdu">کم وقت اور میموری میں بہتر کام</div></div>
+    </div>
+  </div>
+
+  <div class="nav-btns">
+    <button class="nav-btn" onclick="goTo(0)">← Previous</button>
+    <span class="page-count">2 of 5</span>
+    <button class="nav-btn primary" onclick="goTo(2)">Next: Flowcharts →</button>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SECTION 2: Flowcharts -->
+<!-- ============================================================ -->
+<div class="section" id="sec-2">
+
+  <div class="en-content">
+    <div class="card card-blue">
+      <div class="teacher-label">📖 Teacher says</div>
+      <p>Students, instead of writing algorithm steps in words, we can draw them as a <span class="hl">picture</span> using shapes and arrows. This picture is called a <strong>Flowchart</strong>. It is much easier to understand than a written algorithm!</p>
+    </div>
+    <div class="card card-amber">
+      <div class="ex-label">💡 Real Life Example</div>
+      <p>A flowchart is like a <strong>road map</strong> 🗺️ — "go straight, turn left, stop at the red light." It shows the route from your problem to the solution using shapes and arrows.</p>
+    </div>
+
+    <div class="section-heading"><div class="num-circle">3</div><h2>1.3 – What is a Flowchart?</h2></div>
+    <div class="card">
+      <p>A <span class="hl">Flowchart</span> is a <strong>diagrammatic representation</strong> of an algorithm. The word comes from: <strong>Flow</strong> (movement) + <strong>Chart</strong> (diagram). It uses special shapes connected by arrows to show the steps.</p>
+      <br>
+      <p>Flowcharting is used to: analyze, improve, document, and manage a process or program. It is used in <strong>business plans</strong>, <strong>algorithm design</strong>, and <strong>troubleshooting</strong>.</p>
+    </div>
+
+    <div class="section-heading"><div class="num-circle sm green">3.2</div><h3>Flowchart Symbols</h3></div>
+    <table class="sym-table">
+      <thead><tr><th>Shape</th><th>Name</th><th>Meaning (Simple)</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><svg width="62" height="30"><ellipse cx="31" cy="15" rx="29" ry="13" fill="#BFDBFE" stroke="#2563EB" stroke-width="1.5"/><text x="31" y="19" text-anchor="middle" font-size="9" fill="#1E40AF" font-family="sans-serif" font-weight="600">START/END</text></svg></td>
+          <td><strong>Oval</strong></td>
+          <td>Shows where the program starts or ends. Every flowchart begins &amp; ends with this.</td>
+        </tr>
+        <tr>
+          <td><svg width="62" height="28"><rect x="4" y="4" width="54" height="20" rx="2" fill="#BBF7D0" stroke="#16A34A" stroke-width="1.5"/><text x="31" y="17" text-anchor="middle" font-size="9" fill="#166534" font-family="sans-serif" font-weight="600">PROCESS</text></svg></td>
+          <td><strong>Rectangle</strong></td>
+          <td>A process step — calculation or instruction. e.g. X = A + B</td>
+        </tr>
+        <tr>
+          <td><svg width="62" height="30"><polygon points="4,15 16,4 58,4 46,26 4,26" fill="#FDE68A" stroke="#D97706" stroke-width="1.5"/><text x="31" y="18" text-anchor="middle" font-size="8" fill="#92400E" font-family="sans-serif" font-weight="600">INPUT/OUTPUT</text></svg></td>
+          <td><strong>Parallelogram</strong></td>
+          <td>Input (data you enter) or Output (result shown). e.g. READ N, PRINT N</td>
+        </tr>
+        <tr>
+          <td><svg width="62" height="36"><polygon points="31,2 60,18 31,34 2,18" fill="#FECACA" stroke="#DC2626" stroke-width="1.5"/><text x="31" y="21" text-anchor="middle" font-size="8" fill="#991B1B" font-family="sans-serif" font-weight="600">DECISION</text></svg></td>
+          <td><strong>Diamond</strong></td>
+          <td>A YES/NO question. Two paths come out — Yes and No. e.g. Is A &gt; B?</td>
+        </tr>
+        <tr>
+          <td><svg width="62" height="22"><line x1="5" y1="11" x2="52" y2="11" stroke="#6B7280" stroke-width="2"/><polygon points="52,7 62,11 52,15" fill="#6B7280"/></svg></td>
+          <td><strong>Arrow</strong></td>
+          <td>Shows the direction — which step comes next. Always follow the arrow!</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="section-heading"><div class="num-circle sm green">3.3</div><h3>4 Requirements Before Drawing</h3></div>
+    <ul class="steps">
+      <li><div class="step-dot">1</div><div><strong>Inputs needed</strong> — What data do you need? e.g. To find area of circle → need radius (R).</div></li>
+      <li><div class="step-dot">2</div><div><strong>Processing to be done</strong> — What formula? e.g. Area = Pi × R × R</div></li>
+      <li><div class="step-dot">3</div><div><strong>Decisions to be taken</strong> — Is there a Yes/No question? e.g. If marks ≥ 40 → PASS else FAIL</div></li>
+      <li><div class="step-dot">4</div><div><strong>Output to be provided</strong> — What result to show? e.g. Print the Area value.</div></li>
+    </ul>
+    <div class="card card-green">
+      <div class="tip-label">✅ Key Point</div>
+      <p>Flowcharts help decision making, track process flow, highlight important steps, and eliminate unnecessary steps. They make programs easy to explain to others!</p>
+    </div>
+  </div>
+
+  <!-- URDU -->
+  <div class="ur-content" style="display:none">
+    <div class="urdu-card">
+      <div class="urdu-content">
+        <h2>سبق ۳ – Flowchart (فلو چارٹ)</h2>
+        <p><strong>Algorithm</strong> کے قدموں کو الفاظ کی بجائے <strong>اشکال (Shapes)</strong> اور <strong>تیروں (Arrows)</strong> سے دکھانا <strong>Flowchart</strong> کہلاتا ہے۔ یہ سمجھنا بہت آسان ہوتا ہے!</p>
+      </div>
+    </div>
+    <div class="urdu-card amber">
+      <div class="urdu-content">
+        <h3>💡 مثال</h3>
+        <p>Flowchart ایک <strong>نقشے (Road Map)</strong> کی طرح ہے 🗺️ — "سیدھے جاؤ، بائیں مڑو، سرخ بتی پر رکو۔" یہ مسئلے سے حل تک کا راستہ اشکال اور تیروں سے دکھاتا ہے۔</p>
+      </div>
+    </div>
+    <div class="urdu-card">
+      <div class="urdu-content">
+        <h3>Flowchart کیا ہے؟</h3>
+        <p>ایک <strong>Flowchart</strong>، <strong>Algorithm</strong> کی تصویری نمائندگی ہے۔ لفظ "<strong>Flow</strong>" (بہاؤ) اور "<strong>Chart</strong>" (خاکہ) سے بنا ہے۔ یہ مختلف اشکال اور تیروں کا استعمال کرتا ہے۔</p>
+      </div>
+    </div>
+    <div class="urdu-card green">
+      <div class="urdu-content">
+        <h3>Flowchart بنانے سے پہلے ۴ ضروریات</h3>
+        <p>🔹 <strong>Inputs needed</strong> – کون سا ڈیٹا چاہیے؟</p>
+        <p>🔹 <strong>Processing</strong> – کون سا فارمولا یا حساب کتاب؟</p>
+        <p>🔹 <strong>Decisions</strong> – کوئی ہاں/نہیں سوال ہے؟</p>
+        <p>🔹 <strong>Output</strong> – آخر میں کیا نتیجہ دکھانا ہے؟</p>
+      </div>
+    </div>
+    <div class="urdu-vocab-grid">
+      <div class="urdu-vocab-card"><div class="urdu-vocab-eng">Flowchart</div><div class="urdu-vocab-urdu">الگورتھم کی تصویری نمائندگی</div></div>
+      <div class="urdu-vocab-card"><div class="urdu-vocab-eng">Oval (بیضوی)</div><div class="urdu-vocab-urdu">شروع / اختتام دکھاتا ہے</div></div>
+      <div class="urdu-vocab-card"><div class="urdu-vocab-eng">Rectangle (مستطیل)</div><div class="urdu-vocab-urdu">کوئی کام یا حساب دکھاتا ہے</div></div>
+      <div class="urdu-vocab-card"><div class="urdu-vocab-eng">Parallelogram</div><div class="urdu-vocab-urdu">Input یا Output دکھاتا ہے</div></div>
+      <div class="urdu-vocab-card"><div class="urdu-vocab-eng">Diamond (ہیرا)</div><div class="urdu-vocab-urdu">فیصلہ – ہاں یا نہیں</div></div>
+      <div class="urdu-vocab-card"><div class="urdu-vocab-eng">Arrow (تیر)</div><div class="urdu-vocab-urdu">اگلے قدم کی سمت</div></div>
+    </div>
+  </div>
+
+  <div class="nav-btns">
+    <button class="nav-btn" onclick="goTo(1)">← Previous</button>
+    <span class="page-count">3 of 5</span>
+    <button class="nav-btn primary" onclick="goTo(3)">Next: Chapter Examples →</button>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SECTION 3: Chapter Examples -->
+<!-- ============================================================ -->
+<div class="section" id="sec-3">
+
+  <div class="en-content">
+    <div class="card card-teal">
+      <div class="teacher-label">📚 All Chapter 1 Examples</div>
+      <p>Here are all the Algorithm problems and Flowcharts from your book. Study each one carefully — these are the types of questions that appear in exams!</p>
+    </div>
+
+    <div class="section-heading"><div class="num-circle" style="background:var(--teal)">A</div><h2>Algorithm Examples (Problems 1–10)</h2></div>
+
+    <!-- Prob 1 -->
+    <div class="algo-box">
+      <div class="algo-title">Problem 1 – Find Sum, Product and Average of 5 Numbers</div>
+      <div class="algo-urdu-title">مسئلہ ۱ – ۵ نمبروں کا مجموع، ضرب اور اوسط نکالنا</div>
+      <div style="margin-bottom:.4rem"><span class="formula-badge">SUM = n1+n2+n3+n4+n5</span> <span class="formula-badge">PRO = n1*n2*n3*n4*n5</span> <span class="formula-badge">AVG = SUM/5</span></div>
+      <div class="algo-steps">
+<span>Step 1.</span> Read n1, n2, n3, n4, n5
+<span>Step 2.</span> Set SUM = n1+n2+n3+n4+n5
+<span>Step 3.</span> Set PRO = n1*n2*n3*n4*n5
+<span>Step 4.</span> Set AVG = SUM/5
+<span>Step 5.</span> Write SUM, PRO, AVG
+<span>Step 6.</span> Exit</div>
+    </div>
+
+    <!-- Prob 2 -->
+    <div class="algo-box">
+      <div class="algo-title">Problem 2 – Display the Largest of Three Unequal Numbers</div>
+      <div class="algo-urdu-title">مسئلہ ۲ – تین نمبروں میں سے سب سے بڑا نکالنا</div>
+      <div class="algo-steps">
+<span>Step 1.</span> Read n1, n2, n3
+<span>Step 2.</span> If n1&gt;n2 AND n1&gt;n3 then Set LARG=n1
+          Else if n2&gt;n3 then Set LARG=n2
+          Else Set LARG=n3
+<span>Step 3.</span> Write LARG
+<span>Step 4.</span> Exit</div>
+    </div>
+
+    <!-- Prob 3 -->
+    <div class="algo-box">
+      <div class="algo-title">Problem 3 – Find Acceleration of a Moving Object</div>
+      <div class="algo-urdu-title">مسئلہ ۳ – حرکت کرنے والی چیز کی رفتار نکالنا</div>
+      <div style="margin-bottom:.4rem"><span class="formula-badge">ACCEL = FORCE / MASS</span></div>
+      <div class="algo-steps">
+<span>Step 1.</span> Read MASS, FORCE
+<span>Step 2.</span> Set ACCEL = FORCE / MASS
+<span>Step 3.</span> Write ACCEL
+<span>Step 4.</span> Exit</div>
+    </div>
+
+    <!-- Prob 4 -->
+    <div class="algo-box">
+      <div class="algo-title">Problem 4 – Find Volume of a Cube and Sphere</div>
+      <div class="algo-urdu-title">مسئلہ ۴ – مکعب اور کرے کا حجم نکالنا</div>
+      <div style="margin-bottom:.4rem"><span class="formula-badge">VC = A*A*A</span> <span class="formula-badge">VS = (4/3) * 3.14 * R*R*R</span></div>
+      <div class="algo-steps">
+<span>Step 1.</span> Read A, R
+<span>Step 2.</span> Set VC = A*A*A
+<span>Step 3.</span> Set VS = 4/3 * 3.14 * R*R*R
+<span>Step 4.</span> Write VC, VS
+<span>Step 5.</span> Exit</div>
+    </div>
+
+    <!-- Prob 5 -->
+    <div class="algo-box">
+      <div class="algo-title">Problem 5 – Find Area of a Triangle</div>
+      <div class="algo-urdu-title">مسئلہ ۵ – مثلث کا رقبہ نکالنا</div>
+      <div style="margin-bottom:.4rem"><span class="formula-badge">AREA = B*H / 2</span></div>
+      <div class="algo-steps">
+<span>Step 1.</span> Read B, H
+<span>Step 2.</span> Set AREA = B*H / 2
+<span>Step 3.</span> Write AREA
+<span>Step 4.</span> Exit</div>
+    </div>
+
+    <!-- Prob 6 -->
+    <div class="algo-box">
+      <div class="algo-title">Problem 6 – Find Area of a Parallelogram</div>
+      <div class="algo-urdu-title">مسئلہ ۶ – متوازی الاضلاع کا رقبہ نکالنا</div>
+      <div style="margin-bottom:.4rem"><span class="formula-badge">AP = B * H</span></div>
+      <div class="algo-steps">
+<span>Step 1.</span> Read B, H
+<span>Step 2.</span> Set P = B*H
+<span>Step 3.</span> Write AP
+<span>Step 4.</span> Exit</div>
+    </div>
+
+    <!-- Prob 7 -->
+    <div class="algo-box">
+      <div class="algo-title">Problem 7 – Find Area of a Trapezium</div>
+      <div class="algo-urdu-title">مسئلہ ۷ – ذوالاضلاع شکل کا رقبہ نکالنا</div>
+      <div style="margin-bottom:.4rem"><span class="formula-badge">ATRAP = (A+B)/2 × H</span></div>
+      <div class="algo-steps">
+<span>Step 1.</span> Read A, B, H
+<span>Step 2.</span> Set ATRAP = (A+B)/2 * H
+<span>Step 3.</span> Write ATRAP
+<span>Step 4.</span> Exit</div>
+    </div>
+
+    <!-- Prob 8 -->
+    <div class="algo-box">
+      <div class="algo-title">Problem 8 – Assign Grade Based on Marks</div>
+      <div class="algo-urdu-title">مسئلہ ۸ – نمبروں کی بنیاد پر گریڈ دینا</div>
+      <div class="algo-steps">
+<span>Step 1.</span> Read SUBMARKS
+<span>Step 2.</span> If SUBMARKS &gt;= 80  → GRADE = A+
+          Else if SUBMARKS &gt;= 70 → GRADE = A
+          Else if SUBMARKS &gt;= 60 → GRADE = B
+          Else if SUBMARKS &gt;= 50 → GRADE = C
+          Else if SUBMARKS &gt;= 40 → GRADE = D
+          Else if SUBMARKS &gt;= 33 → GRADE = E
+          Else GRADE = FAIL
+<span>Step 3.</span> Write GRADE
+<span>Step 4.</span> Exit</div>
+    </div>
+
+    <!-- Prob 9 -->
+    <div class="algo-box">
+      <div class="algo-title">Problem 9 – Find Expected Population After T Years</div>
+      <div class="algo-urdu-title">مسئلہ ۹ – T سالوں بعد آبادی کا اندازہ</div>
+      <div style="margin-bottom:.4rem"><span class="formula-badge">EP = P * R * T</span></div>
+      <div class="algo-steps">
+<span>Step 1.</span> Read P, R, T
+<span>Step 2.</span> Set EP = P*R*T
+<span>Step 3.</span> Write EP
+<span>Step 4.</span> Exit</div>
+    </div>
+
+    <!-- Prob 10 -->
+    <div class="algo-box">
+      <div class="algo-title">Problem 10 – Calculate Exponent of a Number</div>
+      <div class="algo-urdu-title">مسئلہ ۱۰ – نمبر کی طاقت نکالنا</div>
+      <div style="margin-bottom:.4rem"><span class="formula-badge">EXP = NUM ^ X</span></div>
+      <div class="algo-steps">
+<span>Step 1.</span> Read NUM, X
+<span>Step 2.</span> Set EXP = NUM ^ X   (^ means "to the power of")
+<span>Step 3.</span> Write EXP
+<span>Step 4.</span> Exit</div>
+    </div>
+
+    <div class="section-heading"><div class="num-circle" style="background:var(--teal)">B</div><h2>Flowchart Examples (from Book)</h2></div>
+
+    <!-- FC 1 -->
+    <div class="card" style="margin-bottom:1.25rem">
+      <div class="fc-title">Flowchart 1 – Sum, Product and Average of 5 Numbers (A,B,C,D,E)</div>
+      <div class="fc-urdu-title">فلو چارٹ ۱ – ۵ نمبروں کا مجموع، ضرب اور اوسط</div>
+      <div class="flowchart-wrap">
+        <svg viewBox="0 0 260 420" width="100%" style="max-width:260px;display:block;margin:0 auto">
+          <defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#374151"/></marker></defs>
+          <ellipse cx="130" cy="30" rx="55" ry="20" fill="#BFDBFE" stroke="#2563EB" stroke-width="1.5"/>
+          <text x="130" y="34" text-anchor="middle" font-size="12" font-family="sans-serif" font-weight="600" fill="#1E40AF">START</text>
+          <line x1="130" y1="50" x2="130" y2="75" stroke="#374151" stroke-width="1.5" marker-end="url(#arr)"/>
+          <polygon points="75,75 185,75 185,110 75,110" fill="#FDE68A" stroke="#D97706" stroke-width="1.5"/>
+          <text x="130" y="96" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#92400E">INPUT A,B,C,D,E</text>
+          <line x1="130" y1="110" x2="130" y2="135" stroke="#374151" stroke-width="1.5" marker-end="url(#arr)"/>
+          <rect x="55" y="135" width="150" height="65" rx="3" fill="#BBF7D0" stroke="#16A34A" stroke-width="1.5"/>
+          <text x="130" y="157" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#166534">SUM=A+B+C+D+E</text>
+          <text x="130" y="172" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#166534">PROD=A*B*C*D*E</text>
+          <text x="130" y="187" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#166534">AVG=SUM/5</text>
+          <line x1="130" y1="200" x2="130" y2="225" stroke="#374151" stroke-width="1.5" marker-end="url(#arr)"/>
+          <polygon points="60,225 200,225 200,258 60,258" fill="#FDE68A" stroke="#D97706" stroke-width="1.5"/>
+          <text x="130" y="245" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#92400E">OUTPUT SUM,PROD,AVG</text>
+          <line x1="130" y1="258" x2="130" y2="283" stroke="#374151" stroke-width="1.5" marker-end="url(#arr)"/>
+          <ellipse cx="130" cy="300" rx="55" ry="20" fill="#BFDBFE" stroke="#2563EB" stroke-width="1.5"/>
+          <text x="130" y="304" text-anchor="middle" font-size="12" font-family="sans-serif" font-weight="600" fill="#1E40AF">STOP</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- FC 2 -->
+    <div class="card" style="margin-bottom:1.25rem">
+      <div class="fc-title">Flowchart 2 – Largest of Three Numbers (A, B, C)</div>
+      <div class="fc-urdu-title">فلو چارٹ ۲ – تین نمبروں میں سب سے بڑا</div>
+      <div class="flowchart-wrap">
+        <svg viewBox="0 0 320 520" width="100%" style="max-width:320px;display:block;margin:0 auto">
+          <defs><marker id="arr2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#374151"/></marker></defs>
+          <ellipse cx="130" cy="30" rx="50" ry="18" fill="#BFDBFE" stroke="#2563EB" stroke-width="1.5"/>
+          <text x="130" y="34" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="600" fill="#1E40AF">START</text>
+          <line x1="130" y1="48" x2="130" y2="70" stroke="#374151" stroke-width="1.5" marker-end="url(#arr2)"/>
+          <polygon points="75,70 185,70 185,100 75,100" fill="#FDE68A" stroke="#D97706" stroke-width="1.5"/>
+          <text x="130" y="89" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#92400E">INPUT A,B,C</text>
+          <line x1="130" y1="100" x2="130" y2="120" stroke="#374151" stroke-width="1.5" marker-end="url(#arr2)"/>
+          <polygon points="130,120 200,155 130,190 60,155" fill="#FECACA" stroke="#DC2626" stroke-width="1.5"/>
+          <text x="130" y="150" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#991B1B">A&gt;B AND</text>
+          <text x="130" y="163" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#991B1B">A&gt;C?</text>
+          <line x1="200" y1="155" x2="240" y2="155" stroke="#374151" stroke-width="1.5" marker-end="url(#arr2)"/>
+          <text x="218" y="149" font-size="9" font-family="sans-serif" fill="#16A34A" font-weight="600">YES</text>
+          <polygon points="240,140 300,140 300,170 240,170" fill="#FDE68A" stroke="#D97706" stroke-width="1.5"/>
+          <text x="270" y="159" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#92400E">OUTPUT A</text>
+          <line x1="130" y1="190" x2="130" y2="210" stroke="#374151" stroke-width="1.5" marker-end="url(#arr2)"/>
+          <text x="112" y="205" font-size="9" font-family="sans-serif" fill="#DC2626" font-weight="600">NO</text>
+          <polygon points="130,210 200,245 130,280 60,245" fill="#FECACA" stroke="#DC2626" stroke-width="1.5"/>
+          <text x="130" y="240" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#991B1B">B&gt;A AND</text>
+          <text x="130" y="253" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#991B1B">B&gt;C?</text>
+          <line x1="200" y1="245" x2="240" y2="245" stroke="#374151" stroke-width="1.5" marker-end="url(#arr2)"/>
+          <text x="218" y="239" font-size="9" font-family="sans-serif" fill="#16A34A" font-weight="600">YES</text>
+          <polygon points="240,230 300,230 300,260 240,260" fill="#FDE68A" stroke="#D97706" stroke-width="1.5"/>
+          <text x="270" y="249" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#92400E">OUTPUT B</text>
+          <line x1="130" y1="280" x2="130" y2="300" stroke="#374151" stroke-width="1.5" marker-end="url(#arr2)"/>
+          <text x="112" y="295" font-size="9" font-family="sans-serif" fill="#DC2626" font-weight="600">NO</text>
+          <polygon points="80,300 180,300 180,330 80,330" fill="#FDE68A" stroke="#D97706" stroke-width="1.5"/>
+          <text x="130" y="319" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#92400E">OUTPUT C</text>
+          <line x1="270" y1="170" x2="270" y2="390" stroke="#374151" stroke-width="1.5"/>
+          <line x1="270" y1="260" x2="270" y2="390" stroke="#374151" stroke-width="1.5"/>
+          <line x1="130" y1="330" x2="130" y2="390" stroke="#374151" stroke-width="1.5"/>
+          <line x1="130" y1="390" x2="270" y2="390" stroke="#374151" stroke-width="1.5"/>
+          <line x1="200" y1="390" x2="200" y2="420" stroke="#374151" stroke-width="1.5" marker-end="url(#arr2)"/>
+          <ellipse cx="200" cy="440" rx="50" ry="18" fill="#BFDBFE" stroke="#2563EB" stroke-width="1.5"/>
+          <text x="200" y="444" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="600" fill="#1E40AF">STOP</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- FC 3 -->
+    <div class="card" style="margin-bottom:1.25rem">
+      <div class="fc-title">Flowchart 3 – Acceleration of a Moving Object (ACCEL = FORCE/MASS)</div>
+      <div class="fc-urdu-title">فلو چارٹ ۳ – رفتار نکالنا (ACCEL = FORCE/MASS)</div>
+      <div class="flowchart-wrap">
+        <svg viewBox="0 0 240 360" width="100%" style="max-width:240px;display:block;margin:0 auto">
+          <defs><marker id="arr3" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#374151"/></marker></defs>
+          <ellipse cx="120" cy="30" rx="55" ry="20" fill="#BFDBFE" stroke="#2563EB" stroke-width="1.5"/>
+          <text x="120" y="34" text-anchor="middle" font-size="12" font-family="sans-serif" font-weight="600" fill="#1E40AF">START</text>
+          <line x1="120" y1="50" x2="120" y2="75" stroke="#374151" stroke-width="1.5" marker-end="url(#arr3)"/>
+          <polygon points="30,75 210,75 210,108 30,108" fill="#FDE68A" stroke="#D97706" stroke-width="1.5"/>
+          <text x="120" y="95" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#92400E">INPUT FORCE, MASS</text>
+          <line x1="120" y1="108" x2="120" y2="133" stroke="#374151" stroke-width="1.5" marker-end="url(#arr3)"/>
+          <rect x="25" y="133" width="190" height="38" rx="3" fill="#BBF7D0" stroke="#16A34A" stroke-width="1.5"/>
+          <text x="120" y="157" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#166534">ACCEL = FORCE/MASS</text>
+          <line x1="120" y1="171" x2="120" y2="196" stroke="#374151" stroke-width="1.5" marker-end="url(#arr3)"/>
+          <polygon points="30,196 210,196 210,228 30,228" fill="#FDE68A" stroke="#D97706" stroke-width="1.5"/>
+          <text x="120" y="216" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#92400E">OUTPUT ACCEL</text>
+          <line x1="120" y1="228" x2="120" y2="253" stroke="#374151" stroke-width="1.5" marker-end="url(#arr3)"/>
+          <ellipse cx="120" cy="270" rx="55" ry="20" fill="#BFDBFE" stroke="#2563EB" stroke-width="1.5"/>
+          <text x="120" y="274" text-anchor="middle" font-size="12" font-family="sans-serif" font-weight="600" fill="#1E40AF">STOP</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- FC 5 -->
+    <div class="card" style="margin-bottom:1.25rem">
+      <div class="fc-title">Flowchart 4 – Area of a Triangle (A = B*H/2)</div>
+      <div class="fc-urdu-title">فلو چارٹ ۴ – مثلث کا رقبہ (A = B*H/2)</div>
+      <div class="flowchart-wrap">
+        <svg viewBox="0 0 240 340" width="100%" style="max-width:240px;display:block;margin:0 auto">
+          <defs><marker id="arr4" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#374151"/></marker></defs>
+          <ellipse cx="120" cy="30" rx="55" ry="20" fill="#BFDBFE" stroke="#2563EB" stroke-width="1.5"/>
+          <text x="120" y="34" text-anchor="middle" font-size="12" font-family="sans-serif" font-weight="600" fill="#1E40AF">START</text>
+          <line x1="120" y1="50" x2="120" y2="75" stroke="#374151" stroke-width="1.5" marker-end="url(#arr4)"/>
+          <polygon points="60,75 180,75 180,108 60,108" fill="#FDE68A" stroke="#D97706" stroke-width="1.5"/>
+          <text x="120" y="95" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#92400E">INPUT B, H</text>
+          <line x1="120" y1="108" x2="120" y2="133" stroke="#374151" stroke-width="1.5" marker-end="url(#arr4)"/>
+          <rect x="35" y="133" width="170" height="38" rx="3" fill="#BBF7D0" stroke="#16A34A" stroke-width="1.5"/>
+          <text x="120" y="157" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#166534">A = (B * H) / 2</text>
+          <line x1="120" y1="171" x2="120" y2="196" stroke="#374151" stroke-width="1.5" marker-end="url(#arr4)"/>
+          <polygon points="55,196 185,196 185,228 55,228" fill="#FDE68A" stroke="#D97706" stroke-width="1.5"/>
+          <text x="120" y="216" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#92400E">OUTPUT A</text>
+          <line x1="120" y1="228" x2="120" y2="253" stroke="#374151" stroke-width="1.5" marker-end="url(#arr4)"/>
+          <ellipse cx="120" cy="270" rx="55" ry="20" fill="#BFDBFE" stroke="#2563EB" stroke-width="1.5"/>
+          <text x="120" y="274" text-anchor="middle" font-size="12" font-family="sans-serif" font-weight="600" fill="#1E40AF">STOP</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- FC 6 - Grade -->
+    <div class="card" style="margin-bottom:1.25rem">
+      <div class="fc-title">Flowchart 5 – Letter Grade Based on Marks</div>
+      <div class="fc-urdu-title">فلو چارٹ ۵ – نمبروں کے مطابق گریڈ</div>
+      <div style="overflow-x:auto">
+      <table class="sym-table" style="min-width:280px">
+        <thead><tr><th>Marks (M)</th><th>Letter Grade</th><th>اردو وضاحت</th></tr></thead>
+        <tbody>
+          <tr><td>M ≥ 80 and M ≤ 100</td><td><strong>A+</strong></td><td style="font-family:'Noto Nastaliq Urdu',serif;direction:rtl;text-align:right;font-size:13px">بہترین</td></tr>
+          <tr><td>M ≥ 70 and M &lt; 80</td><td><strong>A</strong></td><td style="font-family:'Noto Nastaliq Urdu',serif;direction:rtl;text-align:right;font-size:13px">بہت اچھا</td></tr>
+          <tr><td>M ≥ 60 and M &lt; 70</td><td><strong>B</strong></td><td style="font-family:'Noto Nastaliq Urdu',serif;direction:rtl;text-align:right;font-size:13px">اچھا</td></tr>
+          <tr><td>M ≥ 50 and M &lt; 60</td><td><strong>C</strong></td><td style="font-family:'Noto Nastaliq Urdu',serif;direction:rtl;text-align:right;font-size:13px">اوسط</td></tr>
+          <tr><td>M &lt; 50</td><td><strong>F</strong></td><td style="font-family:'Noto Nastaliq Urdu',serif;direction:rtl;text-align:right;font-size:13px">فیل</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+
+    <div class="card card-teal">
+      <div class="teacher-label">📝 Exam Tip</div>
+      <p>In exams, you may be asked to: (1) write the <strong>algorithm</strong> for a problem, OR (2) draw the <strong>flowchart</strong> for the same problem. Practice both formats for every example above!</p>
+    </div>
+  </div>
+
+  <!-- URDU -->
+  <div class="ur-content" style="display:none">
+    <div class="urdu-card">
+      <div class="urdu-content">
+        <h2>باب ۱ کی تمام مثالیں</h2>
+        <p>یہ <strong>Chapter 1</strong> کی تمام <strong>Algorithm</strong> اور <strong>Flowchart</strong> مثالیں ہیں۔ ہر مثال غور سے پڑھیں — یہ امتحان میں آتی ہیں!</p>
+      </div>
+    </div>
+    <div class="urdu-card green">
+      <div class="urdu-content">
+        <h3>Algorithm مثالیں</h3>
+        <p><strong>مسئلہ ۱:</strong> ۵ نمبروں کا مجموع (SUM)، ضرب (PRO) اور اوسط (AVG) نکالنا۔ فارمولا: SUM=n1+n2+n3+n4+n5، AVG=SUM/5</p>
+        <p><strong>مسئلہ ۲:</strong> تین نمبروں میں سے سب سے بڑا (LARG) نکالنا۔ if/else سے فیصلہ کریں۔</p>
+        <p><strong>مسئلہ ۳:</strong> رفتار (ACCEL) نکالنا۔ فارمولا: ACCEL = FORCE ÷ MASS</p>
+        <p><strong>مسئلہ ۴:</strong> مکعب اور کرے کا حجم۔ VC = A³، VS = 4/3 × 3.14 × R³</p>
+        <p><strong>مسئلہ ۵:</strong> مثلث کا رقبہ۔ فارمولا: AREA = B × H ÷ 2</p>
+        <p><strong>مسئلہ ۶:</strong> متوازی الاضلاع کا رقبہ۔ فارمولا: AP = B × H</p>
+        <p><strong>مسئلہ ۷:</strong> ذوالاضلاع شکل کا رقبہ۔ ATRAP = (A+B)/2 × H</p>
+        <p><strong>مسئلہ ۸:</strong> نمبروں کے مطابق گریڈ (A+, A, B, C, D, E, FAIL)</p>
+        <p><strong>مسئلہ ۹:</strong> T سالوں بعد آبادی۔ EP = P × R × T</p>
+        <p><strong>مسئلہ ۱۰:</strong> نمبر کی طاقت۔ EXP = NUM ^ X</p>
+      </div>
+    </div>
+    <div class="urdu-card amber">
+      <div class="urdu-content">
+        <h3>📝 امتحانی ٹپ</h3>
+        <p>امتحان میں آپ سے کہا جا سکتا ہے: (۱) کسی مسئلے کا <strong>Algorithm</strong> لکھیں، یا (۲) اسی مسئلے کا <strong>Flowchart</strong> بنائیں۔ اوپر دی گئی ہر مثال کے دونوں طریقے یاد کریں!</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-btns">
+    <button class="nav-btn" onclick="goTo(2)">← Previous</button>
+    <span class="page-count">4 of 5</span>
+    <button class="nav-btn primary" onclick="goTo(4)">Next: Summary →</button>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SECTION 4: Summary & Glossary -->
+<!-- ============================================================ -->
+<div class="section" id="sec-4">
+
+  <div class="en-content">
+    <div class="card card-blue">
+      <div class="teacher-label">📖 Teacher says</div>
+      <p>Excellent students! You have completed Unit 1. Let's quickly review everything we learned. Read each point carefully — this is what you should remember!</p>
+    </div>
+
+    <div class="section-heading"><div class="num-circle" style="background:var(--green)">✓</div><h2>Key Points – Unit 1</h2></div>
+    <div class="card">
+      <div class="sum-row"><div class="check">✅</div><div>A <strong>Problem</strong> is an obstacle, difficulty or challenge that needs to be solved. Define it clearly before doing anything.</div></div>
+      <div class="sum-row"><div class="check">✅</div><div>Problem solving techniques: <strong>Abstraction, Analogy, Brainstorming, Divide &amp; Conquer, Reduction, Trial &amp; Error</strong>.</div></div>
+      <div class="sum-row"><div class="check">✅</div><div>The best solution is chosen based on <strong>Speed, Cost, and Complexity</strong>. The best suited one is called the <strong>Candid Solution</strong>.</div></div>
+      <div class="sum-row"><div class="check">✅</div><div>An <strong>Algorithm</strong> is a step-by-step set of instructions to solve a problem. It has Input → Process → Output.</div></div>
+      <div class="sum-row"><div class="check">✅</div><div>Algorithm efficiency is measured by <strong>Speed</strong> (time) and <strong>Space</strong> (memory).</div></div>
+      <div class="sum-row"><div class="check">✅</div><div>A <strong>Flowchart</strong> = diagram of an algorithm. It uses shapes + arrows. <strong>Flow</strong> + <strong>Chart</strong>.</div></div>
+      <div class="sum-row"><div class="check">✅</div><div>5 symbols: <strong>Oval</strong> (Start/End), <strong>Rectangle</strong> (Process), <strong>Parallelogram</strong> (Input/Output), <strong>Diamond</strong> (Decision), <strong>Arrow</strong> (Direction).</div></div>
+      <div class="sum-row"><div class="check">✅</div><div>Before drawing a flowchart, determine: <strong>Inputs, Processing, Decisions, Outputs</strong>.</div></div>
+    </div>
+
+    <div class="section-heading"><div class="num-circle" style="background:var(--amber)">📚</div><h2>Complete Glossary – Difficult Words</h2></div>
+    <div class="vocab-grid">
+      <div class="vocab-card"><div class="vocab-word">Algorithm</div><div class="vocab-meaning">Step-by-step instructions to solve a problem — like a recipe.</div></div>
+      <div class="vocab-card"><div class="vocab-word">Flowchart</div><div class="vocab-meaning">A picture/diagram showing an algorithm using shapes and arrows.</div></div>
+      <div class="vocab-card"><div class="vocab-word">Input</div><div class="vocab-meaning">Data or information you put INTO the program.</div></div>
+      <div class="vocab-card"><div class="vocab-word">Output</div><div class="vocab-meaning">The result or answer that comes OUT of the program.</div></div>
+      <div class="vocab-card"><div class="vocab-word">Efficiency</div><div class="vocab-meaning">How well something works — using the least time and memory.</div></div>
+      <div class="vocab-card"><div class="vocab-word">Candid Solution</div><div class="vocab-meaning">The best and most suitable solution among all options.</div></div>
+      <div class="vocab-card"><div class="vocab-word">Complexity</div><div class="vocab-meaning">How many resources (time + memory) a solution needs.</div></div>
+      <div class="vocab-card"><div class="vocab-word">Abstraction</div><div class="vocab-meaning">Solving on a model first before the real system.</div></div>
+      <div class="vocab-card"><div class="vocab-word">Brainstorming</div><div class="vocab-meaning">Group activity — everyone shares ideas freely.</div></div>
+      <div class="vocab-card"><div class="vocab-word">Diagrammatic</div><div class="vocab-meaning">Shown in the form of a picture or diagram.</div></div>
+      <div class="vocab-card"><div class="vocab-word">Parallelogram</div><div class="vocab-meaning">4-sided shape in flowchart for Input/Output.</div></div>
+      <div class="vocab-card"><div class="vocab-word">Decision</div><div class="vocab-meaning">A Yes/No choice — shown as a Diamond in flowcharts.</div></div>
+      <div class="vocab-card"><div class="vocab-word">Programmer</div><div class="vocab-meaning">A person who writes computer programs/code.</div></div>
+      <div class="vocab-card"><div class="vocab-word">Exponent</div><div class="vocab-meaning">The power of a number. e.g. 2³ = 2*2*2 = 8</div></div>
+      <div class="vocab-card"><div class="vocab-word">Acceleration</div><div class="vocab-meaning">Rate of change of speed. Formula: Force ÷ Mass</div></div>
+    </div>
+  </div>
+
+  <!-- URDU -->
+  <div class="ur-content" style="display:none">
+    <div class="urdu-card">
+      <div class="urdu-content">
+        <h2>خلاصہ – یونٹ ۱</h2>
+        <p>شاباش! آپ نے یونٹ ۱ مکمل کر لیا۔ آئیں مل کر سب کچھ دہرائیں۔ ہر نکتہ غور سے پڑھیں!</p>
+      </div>
+    </div>
+    <div class="urdu-card green">
+      <div class="urdu-content">
+        <h3>اہم نکات</h3>
+        <p>✅ <strong>Problem</strong> ایک رکاوٹ یا چیلنج ہے جسے حل کرنا ضروری ہو۔</p>
+        <p>✅ مسئلہ حل کرنے کی تکنیکیں: Abstraction، Analogy، Brainstorming، Divide &amp; Conquer، Reduction، Trial &amp; Error۔</p>
+        <p>✅ بہترین حل: <strong>Speed</strong> (رفتار)، <strong>Cost</strong> (لاگت)، اور <strong>Complexity</strong> (پیچیدگی) پر پرکھیں۔ بہترین حل <strong>Candid Solution</strong> کہلاتا ہے۔</p>
+        <p>✅ <strong>Algorithm</strong> قدم بقدم ہدایات ہیں — Input → Process → Output۔</p>
+        <p>✅ <strong>Algorithm</strong> کی کارکردگی: <strong>Speed</strong> (وقت) اور <strong>Space</strong> (میموری)۔</p>
+        <p>✅ <strong>Flowchart</strong> = Algorithm کی تصویری نمائندگی۔ اشکال + تیر۔</p>
+        <p>✅ ۵ اشکال: <strong>Oval</strong> (شروع/اختتام)، <strong>Rectangle</strong> (کام)، <strong>Parallelogram</strong> (Input/Output)، <strong>Diamond</strong> (فیصلہ)، <strong>Arrow</strong> (سمت)۔</p>
+      </div>
+    </div>
+    <div class="section-heading" style="margin-top:1.5rem">
+      <div class="num-circle" style="background:var(--amber)">📚</div><h2>مشکل الفاظ کے معنی (Glossary)</h2>
+    </div>
+    <div class="urdu-vocab-grid">
+      <div class="urdu-vocab-card"><div class="urdu-vocab-eng">Algorithm</div><div class="urdu-vocab-urdu">مسئلہ حل کرنے کی قدم بقدم ہدایات</div></div>
+      <div class="urdu-vocab-card"><div class="urdu-vocab-eng">Flowchart</div><div class="urdu-vocab-urdu">الگورتھم کی تصویری نمائندگی</div></div>
+      <div class="urdu-vocab-card"><div class="urdu-vocab-eng">Input</div><div class="urdu-vocab-urdu">پروگرام کو دیا گیا ڈیٹا</div></div>
+      <div class="urdu-vocab-card"><div class="urdu-vocab-eng">Output</div><div class="urdu-vocab-urdu">پروگرام کا نتیجہ / جواب</div></div>
+      <div class="urdu-vocab-card"><div class="urdu-vocab-eng">Efficiency</div><div class="urdu-vocab-urdu">کم وقت اور میموری میں بہتر کام</div></div>
+      <div class="urdu-vocab-card"><div class="urdu-vocab-eng">Candid Solution</div><div class="urdu-vocab-urdu">بہترین اور موزوں ترین حل</div></div>
+      <div class="urdu-vocab-card"><div class="urdu-vocab-eng">Complexity</div><div class="urdu-vocab-urdu">حل کے لیے درکار وسائل (وقت + میموری)</div></div>
+      <div class="urdu-vocab-card"><div class="urdu-vocab-eng">Brainstorming</div><div class="urdu-vocab-urdu">گروپ میں آزادانہ آئیڈیاز کا اشتراک</div></div>
+      <div class="urdu-vocab-card"><div class="urdu-vocab-eng">Programmer</div><div class="urdu-vocab-urdu">کمپیوٹر پروگرام لکھنے والا شخص</div></div>
+      <div class="urdu-vocab-card"><div class="urdu-vocab-eng">Diagrammatic</div><div class="urdu-vocab-urdu">خاکے یا تصویر کی شکل میں</div></div>
+      <div class="urdu-vocab-card"><div class="urdu-vocab-eng">Parallelogram</div><div class="urdu-vocab-urdu">Input/Output کے لیے متوازی الاضلاع شکل</div></div>
+      <div class="urdu-vocab-card"><div class="urdu-vocab-eng">Decision</div><div class="urdu-vocab-urdu">ہاں یا نہیں کا فیصلہ – ہیرے کی شکل</div></div>
+      <div class="urdu-vocab-card"><div class="urdu-vocab-eng">Exponent</div><div class="urdu-vocab-urdu">کسی نمبر کی طاقت۔ مثلاً 2³ = 8</div></div>
+      <div class="urdu-vocab-card"><div class="urdu-vocab-eng">Acceleration</div><div class="urdu-vocab-urdu">رفتار کی تبدیلی کی شرح۔ Force ÷ Mass</div></div>
+    </div>
+  </div>
+
+  <div class="nav-btns">
+    <button class="nav-btn" onclick="goTo(3)">← Previous</button>
+    <span class="page-count">5 of 5</span>
+    <button class="nav-btn primary" onclick="window.print ? window.print() : alert('Use browser print')">🖨️ Print Lecture</button>
+  </div>
+</div>
+
+</div><!-- end .content -->
+
+<script>
+let current=0, lang='en';
+
+function goTo(n){
+  document.getElementById('sec-'+current).classList.remove('visible');
+  current=n;
+  document.getElementById('sec-'+current).classList.add('visible');
+  document.querySelectorAll('.tab-btn').forEach((b,i)=>{
+    b.classList.toggle('active',i===n);
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function setLang(l){
+  lang=l;
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.remove('active'));
+  event.target.classList.add('active');
+  if(l==='en'){
+    document.querySelectorAll('.en-content').forEach(e=>e.style.display='');
+    document.querySelectorAll('.ur-content').forEach(e=>e.style.display='none');
+    document.querySelectorAll('.algo-urdu-title').forEach(e=>e.style.display='none');
+    document.querySelectorAll('.fc-urdu-title').forEach(e=>e.style.display='none');
+  } else {
+    document.querySelectorAll('.en-content').forEach(e=>e.style.display='none');
+    document.querySelectorAll('.ur-content').forEach(e=>e.style.display='');
+    document.querySelectorAll('.algo-urdu-title').forEach(e=>e.style.display='');
+    document.querySelectorAll('.fc-urdu-title').forEach(e=>e.style.display='');
+  }
+}
+</script>
+</body>
+</html>
